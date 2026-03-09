@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Đại học | Tư vấn hướng nghiệp</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* bổ sung riêng */
+.filter button{
+  margin:5px;
+  padding:8px 14px;
+  border:none;
+  border-radius:6px;
+  background:#00e1ff;
+  color:rgb(255, 0, 0);
+  cursor:pointer;
+}
+.filter button:hover{ background:#0059b3 }
+
+.uni{
+  background:rgb(166, 244, 247);
+  margin:12px 0;
+  padding:15px;
+  border-radius:10px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+.uni h3{ color:#003366; margin:0 }
+.tag{
+  display:inline-block;
+  background:#eef4ff;
+  padding:4px 8px;
+  border-radius:6px;
+  margin:3px 3px 3px 0;
+  font-size:14px;
+}
+.score{ color:#b30000; font-weight:bold }
+</style>
+</head>
+
+<body>
+
+<!-- HEADER GIỐNG WEB TRƯỜNG -->
+<header>
+  <h1>🎓 Tư vấn Đại học</h1>
+</header>
+
+<nav class="menu">
+    <a href="index.html">Trang chủ</a>
+    <a href="tuvan.html">Tư vấn học tập</a>
+    <a href="kyniem.html">Tủ kỷ niệm</a>
+    <a href="nganhnghe.html">Ngành nghề</a>
+    <a href="khoihoc.html">Khối học</a>
+    <a href="daihoc.html">Đại học</a>
+</nav>
+
+<main class="container">
+
+<h2>🎓 Các trường Đại học hàng đầu Việt Nam</h2>
+<p>Lọc theo khu vực:</p>
+
+<div class="filter">
+  <button onclick="filterUni('all')">Tất cả</button>
+  <button onclick="filterUni('bac')">Miền Bắc</button>
+  <button onclick="filterUni('trung')">Miền Trung</button>
+  <button onclick="filterUni('nam')">Miền Nam</button>
+</div>
+
+<!-- ===== DANH SÁCH TRƯỜNG ===== -->
+
+<div class="uni bac">
+  <h3>Đại học Quốc gia Hà Nội</h3>
+  <p>📍 Khu vực: Miền Bắc</p>
+  <p>🌟 Ngành thế mạnh:
+    <span class="tag">CNTT</span>
+    <span class="tag">Khoa học</span>
+    <span class="tag">Kinh tế</span>
+  </p>
+  <p>🎯 Điểm chuẩn tham khảo: <span class="score">26 – 29</span></p>
+  <a href="https://vnu.edu.vn/" target="_blank">🔗 Website trường</a>
+</div>
+
+<div class="uni bac">
+  <h3>Đại học Bách khoa Hà Nội</h3>
+  <p>📍 Miền Bắc</p>
+  <p>🌟 Ngành thế mạnh:
+    <span class="tag">Kỹ thuật</span>
+    <span class="tag">CNTT</span>
+    <span class="tag">Cơ điện</span>
+  </p>
+  <p>🎯 Điểm chuẩn: <span class="score">25 – 28</span></p>
+  <a href="https://hust.edu.vn/" target="_blank">🔗 Website trường</a>
+</div>
+
+<div class="uni trung">
+  <h3>Đại học Duy Tân</h3>
+  <p>📍 Miền Trung</p>
+  <p>🌟 Ngành thế mạnh:
+    <span class="tag">Y – Dược</span>
+    <span class="tag">CNTT</span>
+    <span class="tag">Du lịch</span>
+  </p>
+  <p>🎯 Điểm chuẩn: <span class="score">21 – 24</span></p>
+  <a href="https://www.duytan.edu.vn/" target="_blank">🔗 Website trường</a>
+</div>
+
+<div class="uni nam">
+  <h3>Đại học Quốc gia TP. HCM</h3>
+  <p>📍 Miền Nam</p>
+  <p>🌟 Ngành thế mạnh:
+    <span class="tag">CNTT</span>
+    <span class="tag">Kinh tế</span>
+    <span class="tag">Kỹ thuật</span>
+  </p>
+  <p>🎯 Điểm chuẩn: <span class="score">24 – 28</span></p>
+  <a href="https://vnuhcm.edu.vn/" target="_blank">🔗 Website trường</a>
+</div>
+
+<div class="uni nam">
+  <h3>Đại học Kinh tế TP. HCM (UEH)</h3>
+  <p>📍 Miền Nam</p>
+  <p>🌟 Ngành thế mạnh:
+    <span class="tag">Kinh tế</span>
+    <span class="tag">Quản trị</span>
+    <span class="tag">Tài chính</span>
+  </p>
+  <p>🎯 Điểm chuẩn: <span class="score">24 – 27</span></p>
+  <a href="https://www.ueh.edu.vn/" target="_blank">🔗 Website trường</a>
+</div>
+
+<div class="uni nam">
+  <h3>Đại học Công nghệ thông tin (UIT)</h3>
+  <p>📍 Miền Nam</p>
+  <p>🌟 Ngành thế mạnh:
+    <span class="tag">Khoa học máy tính</span>
+    <span class="tag">Hệ thống thông tin</span>
+    <span class="tag">An toàn thông tin</span>
+  </p>
+  <p>🎯 Điểm chuẩn: <span class="score">24 – 28</span></p>
+  <a href="https://www.uit.edu.vn/" target="_blank">🔗 Website trường</a>
+</div>
+<p><i>📌 Điểm chuẩn chỉ mang tính tham khảo, có thể thay đổi theo từng năm.</i></p>
+
+</main>
+
+<footer>
+  © 2026 – Website trường học | Tư vấn hướng nghiệp
+</footer>
+
+<script>
+function filterUni(area){
+  document.querySelectorAll('.uni').forEach(u=>{
+    u.style.display = (area==='all' || u.classList.contains(area))
+      ? 'block' : 'none';
+  });
+}
+</script>
+
+</body>
+</html>

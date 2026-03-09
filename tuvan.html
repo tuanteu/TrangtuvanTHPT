@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tư vấn học tập – THPT Trần Phú</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body class="bg">
+
+<header class="header">
+    <img src="images/logo.png" class="logo">
+    <h1>TƯ VẤN HỌC TẬP</h1>
+</header>
+
+<nav class="menu">
+    <a href="index.html">Trang chủ</a>
+    <a href="tuvan.html">Tư vấn học tập</a>
+    <a href="kyniem.html">Tủ kỷ niệm</a>
+    <a href="nganhnghe.html">Ngành nghề</a>
+    <a href="khoihoc.html">Khối học</a>
+    <a href="daihoc.html" class="btn-daihoc">
+    🎓 Xem các trường Đại học hàng đầu Việt Nam
+    </a>
+</nav>
+
+<section class="box">
+    <h2>📘 Tư vấn chọn lớp – Lớp 10</h2>
+    <select id="lop10">
+        <option value="">-- Bạn học tốt nhóm môn --</option>
+        <option value="tn">Toán – Lý – Hóa – Sinh</option>
+        <option value="xh">Văn – Sử – Địa – Công nghệ</option>
+    </select>
+    <button onclick="tuvan10()">Tư vấn</button>
+    <p id="kq10"></p>
+</section>
+
+<section class="box">
+  <h2>🤖 HỆ THỐNG AI TƯ VẤN HƯỚNG NGHIỆP – CHO HỌC SINH</h2>
+  <p><i>Trường THPT Trần Phú – Nam Đà</i></p>
+
+  <h3>🔹 1. Sở thích / Định hướng nghề nghiệp</h3>
+  <textarea id="aiInput" rows="4"
+    placeholder="Ví dụ: Em thích lập trình, công nghệ, máy tính, khám phá, phiêu liu, trồng trọt, chữa bệnh, sửa chữa,..."></textarea>
+
+    <h3>🔹 2. Môn học bạn học tốt</h3>
+<div class="checkbox-group">
+  <label><input type="checkbox" value="toan"> Toán</label>
+  <label><input type="checkbox" value="ly"> Lý</label>
+  <label><input type="checkbox" value="hoa"> Hóa</label>
+  <label><input type="checkbox" value="sinh"> Sinh</label>
+  <label><input type="checkbox" value="van"> Văn</label>
+  <label><input type="checkbox" value="anh"> Anh</label>
+  <label><input type="checkbox" value="su"> Sử</label>
+  <label><input type="checkbox" value="dia"> Địa</label>
+  <label><input type="checkbox" value="tin"> Tin học</label>
+  <label><input type="checkbox" value="gdcd"> GDCD</label>
+  <label><input type="checkbox" value="congnghe"> Công nghệ</label>
+  <label><input type="checkbox" value="mythuat"> Mỹ thuật</label>
+</div>
+  </div>
+
+  <button onclick="getAdvice()">📌 Nhận tư vấn AI</button>
+
+  <div id="result12"></div>
+</section>
+<section class="box">
+  <h2>🔗 Trang giới thiệu ngành nghề uy tín</h2>
+  <ul>
+    <li>
+      💻 <a href="https://www.hutech.edu.vn/tuyensinh/tin-huong-nghiep/585-nganh-cong-nghe-thong-tin-nhung-dieu-ban-can-biet" target="_blank">
+      Ngành Công nghệ thông tin</a>
+    </li>
+    <li>
+      🧬 <a href="https://thuvienphapluat.vn/lao-dong-tien-luong/cam-nang-di-lam/nganh-y-duoc-la-gi-co-hoi-nghe-nghiep-nao-cho-nguoi-hoc-y-duoc-88.html" target="_blank">
+      Ngành Y – Dược</a>
+    </li>
+    <li>
+      💼 <a href="https://vi.wikipedia.org/wiki/Kinh_tế" target="_blank">
+      Ngành Kinh tế – Quản trị</a>
+    </li>
+    <li>
+      📰 <a href="https://www.hoasen.edu.vn/tuyensinh/nganh-luat/" target="_blank">
+      Ngành Luật</a>
+    </li>
+    <li>
+      🎓 <a href="https://www.hotcourses.vn/study-abroad-info/study-guides/du-hoc-nganh-su-pham/" target="_blank">
+      Ngành Sư phạm – Giáo dục</a>
+    </li>
+  </ul>
+</section>
+<footer>
+    © 2025 – Trường THPT Trần Phú – Nam Đà
+</footer>
+
+</body>
+</html>

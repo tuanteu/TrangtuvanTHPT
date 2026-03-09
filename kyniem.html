@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Tủ kỷ niệm học sinh</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* ===== NỀN + FADE ===== */
+body{
+  background:url("nen-kyniem.jpg") no-repeat center center fixed;
+  background-size:cover;
+  animation:fadeIn 1.2s ease;
+}
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+/* ===== KHUNG CHÍNH ===== */
+.container{
+  max-width:1000px;
+  margin:25px auto;
+  background:rgba(255,255,255,0.93);
+  padding:20px;
+  border-radius:16px;
+}
+
+/* ===== FORM ===== */
+input, textarea, select, button{
+  width:100%;
+  padding:10px;
+  margin:6px 0;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+button{
+  background:#003366;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover{ background:#0059b3 }
+
+/* ===== GALLERY ===== */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:15px;
+  margin-top:20px;
+}
+.memory{
+  background:white;
+  padding:12px;
+  border-radius:10px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+  transition:transform .3s;
+}
+.memory:hover{ transform:scale(1.03) }
+.memory img{
+  width:100%;
+  border-radius:8px;
+  margin-top:8px;
+}
+.memory h3{ margin:0;color:#003366 }
+
+/* ===== HEADER ===== */
+header{
+  background:rgba(0,51,102,0.85);
+  color:white;
+  padding:20px;
+  text-align:center;
+}
+
+/* ===== THỐNG KÊ ===== */
+.stats{
+  background:#eef4ff;
+  padding:10px;
+  border-radius:8px;
+  margin:10px 0;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>📸 Tủ kỷ niệm học sinh</h1>
+  <p>Kỷ yếu số – Dự án STEM chính</p>
+</header>
+
+<nav class="menu">
+    <a href="index.html">Trang chủ</a>
+    <a href="tuvan.html">Tư vấn học tập</a>
+    <a href="kyniem.html">Tủ kỷ niệm</a>
+    <a href="nganhnghe.html">Ngành nghề</a>
+    <a href="khoihoc.html">Khối học</a>
+    <a href="daihoc.html">Đại học</a>
+</nav>
+
+<main class="container">
+
+<h2>➕ Thêm kỷ niệm mới</h2>
+
+<input type="text" id="year" placeholder="Niên khóa (VD: 2023–2026)">
+<input type="text" id="class" placeholder="Lớp (VD: 12A1)">
+<textarea id="note" placeholder="Ghi chú kỷ niệm"></textarea>
+<input type="file" id="imageInput" accept="image/*">
+<button onclick="saveMemory()">💾 Lưu kỷ niệm</button>
+
+<hr>
+
+<h3>🎨 Đổi ảnh nền</h3>
+<input type="file" accept="image/*" onchange="changeBackground(this)">
+
+<div class="stats" id="stats"></div>
+
+<h3>🔍 Tìm & lọc</h3>
+<input type="text" id="search" placeholder="Tìm theo niên khóa hoặc lớp" oninput="searchMemory()">
+
+<select id="filterClass" onchange="filterByClass()">
+  <option value="">-- Lọc theo khối --</option>
+  <option value="10">Khối 10</option>
+  <option value="11">Khối 11</option>
+  <option value="12">Khối 12</option>
+</select>
+
+<div class="gallery" id="gallery"></div>
+
+</main>
+
+<footer style="text-align:center;color:white;padding:15px">
+  © 2026 – Tủ kỷ niệm học sinh | STEM
+</footer>
+
+<script>
+const yearInput=document.getElementById("year");
+const classInput=document.getElementById("class");
+const noteInput=document.getElementById("note");
+const imageInput=document.getElementById("imageInput");
+const searchInput=document.getElementById("search");
+const filterSelect=document.getElementById("filterClass");
+const statsBox=document.getElementById("stats");
+
+let memories=JSON.parse(localStorage.getItem("tpMemories"))||[];
+
+/* HIỂN THỊ */
+function render(list=memories){
+  const g=document.getElementById("gallery");
+  g.innerHTML="";
+  statsBox.innerHTML=`📊 Tổng số kỷ niệm: ${memories.length}`;
+
+  if(list.length===0){
+    g.innerHTML="<p>📭 Chưa có kỷ niệm</p>";
+    return;
+  }
+  list.forEach((m,i)=>{
+    g.innerHTML+=`
+      <div class="memory">
+        <h3>${m.year} – ${m.className}</h3>
+        <p>${m.note||""}</p>
+        <img src="${m.img}" onclick="openLightbox('${m.img}')">
+        <button onclick="removeMemory(${i})">🗑️ Xóa</button>
+      </div>`;
+  });
+}
+function openLightbox(src){
+  const box = document.getElementById("lightbox");
+  const img = document.getElementById("lightImg");
+  img.src = src;
+  img.classList.remove("zoom");
+  box.style.display = "flex";
+}
+
+function closeLightbox(){
+  document.getElementById("lightbox").style.display = "none";
+}
+
+document.addEventListener("DOMContentLoaded",function(){
+  const img = document.getElementById("lightImg");
+  img.addEventListener("click",function(){
+    this.classList.toggle("zoom");
+  });
+});
+
+/* LƯU */
+function saveMemory(){
+  if(!yearInput.value||!classInput.value||!imageInput.files[0]){
+    alert("⚠️ Vui lòng nhập đủ thông tin");
+    return;
+  }
+  const r=new FileReader();
+  r.onload=e=>{
+    memories.unshift({
+      year:yearInput.value,
+      className:classInput.value,
+      note:noteInput.value,
+      img:e.target.result
+    });
+    localStorage.setItem("tpMemories",JSON.stringify(memories));
+    yearInput.value=classInput.value=noteInput.value="";
+    imageInput.value="";
+    render();
+  };
+  r.readAsDataURL(imageInput.files[0]);
+}
+
+/* TÌM */
+function searchMemory(){
+  const k=searchInput.value.toLowerCase();
+  render(memories.filter(m=>m.year.toLowerCase().includes(k)||m.className.toLowerCase().includes(k)));
+}
+
+/* LỌC */
+function filterByClass(){
+  if(!filterSelect.value){render();return;}
+  render(memories.filter(m=>m.className.startsWith(filterSelect.value)));
+}
+
+/* XÓA */
+function removeMemory(i){
+  if(confirm("Xóa kỷ niệm này?")){
+    memories.splice(i,1);
+    localStorage.setItem("tpMemories",JSON.stringify(memories));
+    render();
+  }
+}
+
+/* ĐỔI NỀN */
+function changeBackground(input){
+  const f=input.files[0];
+  if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    document.body.style.background=`url('${e.target.result}') no-repeat center center fixed`;
+    document.body.style.backgroundSize="cover";
+  };
+  r.readAsDataURL(f);
+}
+
+render();
+</script>
+<div class="lightbox" id="lightbox">
+  <span class="closeLight" onclick="closeLightbox()">✖</span>
+  <img id="lightImg">
+</div>
+</body>
+</html>
